@@ -1,0 +1,48 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "perisai-privasi-warga",
+  "description": "Penilai risiko identifikasi ulang dan penganonim data warga: kebijakan rilis fail-closed, pemindai pengenal langsung, generalisasi optimal pada kisi untuk k-anonymity dan l-diversity, tabel hitungan dengan privasi diferensial berderau Laplace diskret eksak, serta laporan PDF Typst.",
+  "version": "1.0.0",
+  "dateCreated": "2026-12-19",
+  "dateModified": "2026-12-25",
+  "license": [
+    "https://spdx.org/licenses/Apache-2.0",
+    "https://spdx.org/licenses/CC-BY-4.0"
+  ],
+  "codeRepository": "https://github.com/badaruddin-arete/perisai-privasi-warga",
+  "url": "https://badaruddin-arete.github.io/perisai-privasi-warga/",
+  "issueTracker": "https://github.com/badaruddin-arete/perisai-privasi-warga/issues",
+  "programmingLanguage": ["Python", "Typst"],
+  "runtimePlatform": ["Python 3.13+"],
+  "operatingSystem": ["Windows", "Linux", "macOS"],
+  "softwareRequirements": ["polars>=1.30", "typst>=0.13", "typer>=0.16", "rich>=14"],
+  "keywords": ["k-anonymity", "l-diversity", "privasi diferensial", "anonimisasi", "pelindungan data pribadi", "data terbuka"],
+  "inLanguage": "id",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0003-4546-5522",
+      "identifier": "https://orcid.org/0009-0003-4546-5522",
+      "givenName": "M.",
+      "familyName": "Badaruddin",
+      "alternateName": "badaruddin-arete"
+    }
+  ],
+  "copyrightHolder": {
+    "@type": "Person",
+    "@id": "https://orcid.org/0009-0003-4546-5522"
+  },
+  "copyrightYear": 2026,
+  "developmentStatus": "active",
+  "referencePublication": [
+    "https://doi.org/10.1142/S0218488502001648",
+    "https://doi.org/10.1109/69.971193",
+    "https://doi.org/10.1145/1217299.1217302",
+    "https://doi.org/10.1109/ICDE.2007.367856",
+    "https://doi.org/10.1038/s41467-019-10933-3",
+    "https://doi.org/10.29012/jpc.v7i3.405",
+    "https://doi.org/10.1137/09076828X",
+    "https://doi.org/10.29012/jpc.784"
+  ]
+}
