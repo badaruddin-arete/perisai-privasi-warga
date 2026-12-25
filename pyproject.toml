@@ -1,0 +1,119 @@
+[project]
+name = "perisai-privasi-warga"
+version = "1.0.0"
+description = "Penilai risiko identifikasi ulang dan penganonim data warga berbasis k-anonymity, l-diversity, dan privasi diferensial, dengan laporan PDF Typst untuk rilis data pemerintah desa dan lembaga layanan sosial."
+readme = "README.md"
+requires-python = ">=3.13"
+license = "Apache-2.0"
+license-files = ["LICENSE", "LICENSE-CONTENT", "NOTICE"]
+authors = [{ name = "M. Badaruddin" }]
+keywords = ["k-anonymity", "l-diversity", "privasi diferensial", "anonimisasi", "data pribadi", "data terbuka", "bahasa Indonesia"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Information Technology",
+    "Natural Language :: Indonesian",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Typing :: Typed",
+]
+dependencies = [
+    "polars>=1.30",
+    "rich>=14",
+    "typer>=0.16",
+    "typst>=0.13",
+]
+
+[project.urls]
+Repository = "https://github.com/badaruddin-arete/perisai-privasi-warga"
+Dokumentasi = "https://badaruddin-arete.github.io/perisai-privasi-warga/"
+
+[project.scripts]
+perisai = "perisai_privasi.adapter.cli:aplikasi"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.130",
+    "mypy>=1.16",
+    "pytest>=8.4",
+    "pytest-cov>=6.2",
+    "ruff>=0.12",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/perisai_privasi"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "data", "docs/*.md", "README.md", "LICENSE", "LICENSE-CONTENT", "NOTICE", "CITATION.cff"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F", "I", "N", "UP", "B", "A", "C4", "SIM", "RET", "PTH", "PL", "RUF",
+    "S", "BLE", "FBT", "PT", "ARG", "ERA", "T20", "TID", "TC", "PERF", "FURB", "D",
+]
+ignore = [
+    "D203", "D213", "D105", "D107",
+    "PLR2004",
+    "RUF001", "RUF002", "RUF003",
+    # Nama pengecualian berbahasa Indonesia memakai awalan "Galat", bukan akhiran "Error".
+    "N818",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S311", "D", "PLR2004", "FBT", "TID251", "PLC2701", "E501"]
+"src/perisai_privasi/adapter/**" = ["TID251"]
+"src/perisai_privasi/__main__.py" = ["TID251"]
+# Typer membaca opsi dari parameter fungsi; nilai baku boolean dan banyak opsi adalah kontraknya.
+"src/perisai_privasi/adapter/cli.py" = ["TID251", "FBT001", "FBT002", "PLR0913", "PLR0917", "B008"]
+# Templat HTML dan CSS: baris markup dibiarkan utuh agar mudah dibaca.
+"src/perisai_privasi/adapter/{situs,gaya}.py" = ["TID251", "E501"]
+# Pembangkit data sintetis memakai random.Random berbenih secara sengaja: hasilnya harus dapat diulang.
+"src/perisai_privasi/inti/sintetis.py" = ["S311"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "pep257"
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"typer".msg = "Inti harus murni: Typer hanya boleh dipakai di perisai_privasi.adapter."
+"rich".msg = "Inti harus murni: Rich hanya boleh dipakai di perisai_privasi.adapter."
+"typst".msg = "Inti harus murni: Typst hanya boleh dipakai di perisai_privasi.adapter."
+"polars.read_csv".msg = "Inti tidak membaca berkas: pembacaan data ada di perisai_privasi.adapter.berkas."
+"polars.scan_csv".msg = "Inti tidak membaca berkas: pembacaan data ada di perisai_privasi.adapter.berkas."
+"perisai_privasi.adapter".msg = "Inti tidak boleh bergantung pada lapisan adaptor."
+
+[tool.ruff.lint.isort]
+known-first-party = ["perisai_privasi"]
+
+[tool.mypy]
+strict = true
+python_version = "3.13"
+mypy_path = "src"
+packages = ["perisai_privasi"]
+warn_unreachable = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+addopts = ["-ra", "--strict-markers", "--strict-config", "--import-mode=importlib"]
+xfail_strict = true
+
+[tool.coverage.run]
+branch = true
+source = ["perisai_privasi"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_also = ["if TYPE_CHECKING:", "raise AssertionError", "assert_never\\("]
