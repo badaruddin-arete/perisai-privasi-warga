@@ -28,6 +28,7 @@ authors:
     orcid: "https://orcid.org/0009-0003-4546-5522"
 repository-code: "https://github.com/badaruddin-arete/perisai-privasi-warga"
 url: "https://badaruddin-arete.github.io/perisai-privasi-warga/"
+doi: "10.5281/zenodo.25639109"
 license: Apache-2.0
 version: 1.0.0
 date-released: "2026-12-25"

@@ -7,6 +7,7 @@
 [![Konten: CC BY 4.0](https://img.shields.io/badge/konten-CC%20BY%204.0-lightgrey.svg)](LICENSE-CONTENT)
 [![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB.svg?logo=python&logoColor=white)](pyproject.toml)
 [![Notion: pelacak riset](https://img.shields.io/badge/Notion-pelacak%20riset-000000?logo=notion&logoColor=white)](https://salt-pisces-192.notion.site/43b95901f67181899802d59d90404c64)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25639109.svg)](https://doi.org/10.5281/zenodo.25639109)
 
 Penilai risiko identifikasi ulang dan penganonim data warga. Sebelum daftar penerima bantuan, data posyandu, atau data kelompok rentan dibagikan, `perisai` mengukur seberapa mudah seseorang dikenali kembali, menggeneralisasi data sampai memenuhi k-anonymity dan l-diversity, lalu merilis tabel hitungan dengan privasi diferensial.
 
@@ -218,6 +219,8 @@ Seluruh data di repositori ini sintetis: nama, NIK, kode wilayah, dan kondisi ke
 ## Sitasi
 
 Metadata sitasi tersedia di [CITATION.cff](CITATION.cff) dan [codemeta.json](codemeta.json). Penulis: M. Badaruddin ([ORCID 0009-0003-4546-5522](https://orcid.org/0009-0003-4546-5522)).
+
+DOI Zenodo untuk seluruh versi: [10.5281/zenodo.25639109](https://doi.org/10.5281/zenodo.25639109). DOI arsip versi 1.0.0: [10.5281/zenodo.25639110](https://doi.org/10.5281/zenodo.25639110). Tombol **Cite this repository** di GitHub memakai metadata yang sama.
 
 ## Lisensi
 

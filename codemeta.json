@@ -3,6 +3,7 @@
   "@type": "SoftwareSourceCode",
   "name": "perisai-privasi-warga",
   "description": "Penilai risiko identifikasi ulang dan penganonim data warga: kebijakan rilis fail-closed, pemindai pengenal langsung, generalisasi optimal pada kisi untuk k-anonymity dan l-diversity, tabel hitungan dengan privasi diferensial berderau Laplace diskret eksak, serta laporan PDF Typst.",
+  "identifier": "https://doi.org/10.5281/zenodo.25639109",
   "version": "1.0.0",
   "dateCreated": "2026-12-19",
   "dateModified": "2026-12-25",
