@@ -1,0 +1,102 @@
+# Kebijakan rilis contoh untuk data/contoh/warga-sintetis.csv.
+# Setiap kolom data wajib dinyatakan perannya; kolom yang tidak dinyatakan ditolak.
+
+judul = "Data penerima bantuan sosial Kabupaten Rekaan (sintetis)"
+
+[syarat]
+k = 5                 # setiap rekaman tidak dapat dibedakan dari paling sedikit 4 rekaman lain
+l = 3                 # setiap kelas memuat paling sedikit 3 kondisi kesehatan berbeda
+batas_supresi = 0.05  # paling banyak 5% rekaman boleh dibuang
+
+# --- Pengenal langsung: selalu dibuang -------------------------------------
+
+[kolom.nik]
+peran = "identitas"
+
+[kolom.nama]
+peran = "identitas"
+
+[kolom.nomor_hp]
+peran = "identitas"
+
+[kolom.alamat]
+peran = "identitas"
+
+# --- Kuasi-identifikasi: digeneralisasi -------------------------------------
+
+[kolom.tanggal_lahir]
+peran = "kuasi"
+keterangan = "tanggal -> bulan -> tahun -> dasawarsa -> *"
+hierarki = { jenis = "tanggal" }
+
+[kolom.jenis_kelamin]
+peran = "kuasi"
+hierarki = { jenis = "tekan" }
+
+[kolom.kode_wilayah]
+peran = "kuasi"
+keterangan = "desa -> kecamatan -> *"
+hierarki = { jenis = "segmen", pemisah = ".", simpan = [3] }
+domain = [
+  "99.01.01.2001", "99.01.01.2002", "99.01.01.2003",
+  "99.01.02.2001", "99.01.02.2002",
+  "99.01.03.2001", "99.01.03.2002", "99.01.03.2003",
+]
+
+[kolom.pekerjaan]
+peran = "kuasi"
+
+[kolom.pekerjaan.hierarki]
+jenis = "kategori"
+
+[[kolom.pekerjaan.hierarki.tingkat]]
+"Petani" = "Pertanian dan perikanan"
+"Buruh tani" = "Pertanian dan perikanan"
+"Nelayan" = "Pertanian dan perikanan"
+"Pedagang" = "Perdagangan dan jasa"
+"Buruh harian lepas" = "Perdagangan dan jasa"
+"Pengemudi ojek" = "Perdagangan dan jasa"
+"Guru honorer" = "Perdagangan dan jasa"
+"Mengurus rumah tangga" = "Tidak bekerja di pasar kerja"
+"Pelajar atau mahasiswa" = "Tidak bekerja di pasar kerja"
+"Pensiunan" = "Tidak bekerja di pasar kerja"
+"Belum bekerja" = "Tidak bekerja di pasar kerja"
+
+[[kolom.pekerjaan.hierarki.tingkat]]
+"Pertanian dan perikanan" = "Bekerja"
+"Perdagangan dan jasa" = "Bekerja"
+"Tidak bekerja di pasar kerja" = "Tidak bekerja"
+
+[kolom.jumlah_anggota_keluarga]
+peran = "kuasi"
+hierarki = { jenis = "interval", lebar = [2, 4], minimum = 1 }
+
+# --- Atribut sensitif: diperiksa l-diversity --------------------------------
+
+[kolom.kondisi_kesehatan]
+peran = "sensitif"
+domain = [
+  "Tidak ada penyakit kronis", "Hipertensi", "Diabetes melitus", "Penyakit jantung",
+  "Tuberkulosis", "Disabilitas fisik", "Disabilitas sensorik", "Gangguan jiwa",
+]
+
+# --- Atribut lain: dirilis apa adanya ---------------------------------------
+
+[kolom.jenis_bantuan]
+peran = "lain"
+domain = ["Bantuan pangan", "Bantuan tunai bersyarat", "BLT Dana Desa", "Belum menerima"]
+
+# --- Tabel agregat dengan privasi diferensial -------------------------------
+
+[privasi_diferensial]
+epsilon_total = "1"
+
+[[privasi_diferensial.tabel]]
+nama = "bantuan-per-desa"
+kelompok = ["kode_wilayah", "jenis_bantuan"]
+epsilon = "1/2"
+
+[[privasi_diferensial.tabel]]
+nama = "kondisi-kesehatan-per-desa"
+kelompok = ["kode_wilayah", "kondisi_kesehatan"]
+epsilon = "1/2"

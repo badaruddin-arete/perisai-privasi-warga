@@ -1,0 +1,32 @@
+# Lingkungan dan tembolok Python
+.venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Hasil bangun dan keluaran perintah
+build/
+dist/
+*.egg-info/
+_situs/
+hasil/
+
+# Data warga yang nyata tidak pernah disimpan di repositori.
+# Simpan data kerja di folder ini; hanya data sintetis di data/contoh/ yang ikut terunggah.
+data/kerja/
+data/nyata/
+*.xlsx
+*.xls
+
+# Sistem operasi dan editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
